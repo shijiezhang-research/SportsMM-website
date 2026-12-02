@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SportsMM evaluates six image understanding tasks across eight sports. CASRA adaptively constructs sports reasoning chains with a frozen MLLM.">
+  <meta name="theme-color" content="#eef5fb">
+  <meta property="og:title" content="SportsMM: A Sports Multimodal Understanding Benchmark with Controller-Augmented Reasoning Agent">
+  <meta property="og:description" content="SportsMM evaluates six image understanding tasks across eight sports. CASRA adaptively constructs sports reasoning chains with a frozen MLLM.">
+  <meta property="og:type" content="website">
+  <title>SportsMM — Benchmark &amp; CASRA</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to content</a>
+<header class="topbar"><nav class="nav-wrap" aria-label="Main navigation">
+  <a class="brand" href="#top">Sports<span>MM</span></a>
+  <div class="nav-links"><a href="#benchmark">Benchmark</a><a href="#casra">CASRA</a><a href="#results">Results</a><a href="#run">Run</a></div>
+</nav></header>
+<main id="top">
+  <section class="hero" aria-labelledby="project-title">
+    <div class="container">
+      <p class="eyebrow">MULTIMODAL SPORTS UNDERSTANDING</p>
+      <h1 id="project-title"><span>SportsMM:</span> A Sports Multimodal Understanding Benchmark with Controller-Augmented Reasoning Agent</h1>
+      <p class="authors">Shijie Zhang, Zongjian Wu, Tong Zhang, Lei Zhang</p>
+      <p class="hero-description">SportsMM evaluates multimodal large language models (MLLMs) on sports image understanding. Alongside the benchmark, we introduce <strong>CASRA</strong>, a training-free agent that adaptively constructs sports reasoning chains using specialized modules and retrieved sports knowledge.</p>
+      <div class="hero-actions"><a class="button dataset-button" href="https://huggingface.co/datasets/seavislab/SportsMM" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🤗</span> Dataset</a></div>
+      <p class="release-note">Code will be released soon.</p>
+    </div>
+  </section>
+  <div class="container stats" aria-label="Benchmark at a glance"><div><strong>9,109</strong><span>Unique images</span></div><div><strong>10,101</strong><span>Task annotations</span></div><div><strong>8</strong><span>Sports</span></div><div><strong>6</strong><span>Tasks</span></div><div><strong>3</strong><span>Understanding dimensions</span></div></div>
+  <section id="overview" class="section narrow"><h2>Overview</h2><p>Sports understanding requires more than recognizing players and objects: models must connect visual evidence with <strong>spatial relations, sports rules, and visible match states</strong>. SportsMM brings these three understanding dimensions into a unified evaluation across complementary tasks and sports.</p>
+<ul><li><strong>SportsMM</strong> evaluates question answering, visual grounding, segmentation, counting, and captioning within one image-text benchmark.</li><li><strong>CASRA</strong> uses a dynamic controller and a frozen MLLM backbone to select and execute reasoning modules without additional training.</li><li><strong>Experiments</strong> compare open- and closed-source MLLMs, evaluate CASRA across four backbones, and examine its components and generalization to SportR.</li></ul></section>
+  <section id="benchmark" class="section shaded"><div class="container"><h2>SportsMM Benchmark</h2><figure><button type="button" class="figure-zoom" aria-label="Enlarge: Representative examples of the six SportsMM tasks"><img src="assets/tasks.png" alt="Representative examples of the six SportsMM tasks" loading="lazy" decoding="async"></button><figcaption>Click image to enlarge.</figcaption></figure>
+<p><em>Examples of Counting, VQA, REC, RES, Region Captioning, and Global (Image) Captioning.</em></p>
+<p>SportsMM contains <strong>9,109 unique images</strong> and <strong>10,101 task annotations</strong> from badminton, baseball, basketball, curling, darts, snooker, soccer, and table tennis.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Data table"><table><thead><tr><th scope="col">Task</th><th scope="col">Expected output</th><th scope="col">Annotations</th></tr></thead><tbody><tr><th scope="row">Visual Question Answering (VQA)</th><td>An answer grounded in the sports image</td><td>2,764</td></tr><tr><th scope="row">Referring Expression Comprehension (REC)</th><td>A bounding box for the referred target</td><td>2,617</td></tr><tr><th scope="row">Referring Expression Segmentation (RES)</th><td>A pixel-level mask for the referred target</td><td>975</td></tr><tr><th scope="row">Counting</th><td>An integer count of the specified objects or players</td><td>1,729</td></tr><tr><th scope="row">Global Captioning</th><td>A description of the entire image</td><td>991</td></tr><tr><th scope="row">Region Captioning</th><td>A description of a designated region</td><td>1,025</td></tr><tr><th scope="row"><strong>Total</strong></th><td></td><td><strong>10,101</strong></td></tr></tbody></table></div>
+<details>
+<summary><strong>Annotation distributions across sports and tasks</strong></summary>
+<figure><button type="button" class="figure-zoom" aria-label="Enlarge: SportsMM annotation distributions across eight sports and six tasks"><img src="assets/dataset_distribution.png" alt="SportsMM annotation distributions across eight sports and six tasks" loading="lazy" decoding="async"></button><figcaption>Click image to enlarge.</figcaption></figure>
+<p>The charts show annotation counts. An image can contribute annotations to more than one task.</p>
+</details></div></section>
+  <section id="casra" class="section container"><h2>CASRA</h2><figure><button type="button" class="figure-zoom" aria-label="Enlarge: CASRA architecture with a dynamic controller, reasoning history, specialized modules, and retrieved sports knowledge"><img src="assets/casra_framework.png" alt="CASRA architecture with a dynamic controller, reasoning history, specialized modules, and retrieved sports knowledge" loading="lazy" decoding="async"></button><figcaption>Click image to enlarge.</figcaption></figure>
+<p>CASRA progressively constructs a reasoning chain by selecting specialized modules according to the task query and accumulated reasoning history. The modules share a frozen MLLM backbone, while retrieved sports knowledge supports domain-specific reasoning.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Data table"><table><thead><tr><th scope="col">Module</th><th scope="col">Responsibility</th></tr></thead><tbody><tr><th scope="row"><em>Evidence</em></th><td>Extract relevant visual observations.</td></tr><tr><th scope="row"><em>Relation</em></th><td>Analyze spatial relations and interactions.</td></tr><tr><th scope="row"><em>State</em></th><td>Interpret the current game state.</td></tr><tr><th scope="row"><em>Entity</em></th><td>Associate task-relevant roles with visual instances.</td></tr><tr><th scope="row"><em>Rule</em></th><td>Apply relevant sports rules.</td></tr><tr><th scope="row"><em>Target</em></th><td>Produce the final task-specific output.</td></tr></tbody></table></div>
+<p>The controller adapts module selection to each query rather than following a fixed sequence.</p></section>
+  <section id="results" class="section shaded"><div class="container"><h2>Main Results</h2><p class="section-lead">Overall performance on SportsMM and generalization to SportR.</p><div class="tab-group" data-tabs><div role="tablist" aria-label="Results"><button type="button" role="tab" id="tab-results-0" aria-controls="panel-results-0" aria-selected="true" tabindex="0">SportsMM</button><button type="button" role="tab" id="tab-results-1" aria-controls="panel-results-1" aria-selected="false" tabindex="-1">SportR generalization</button></div><div role="tabpanel" id="panel-results-0" aria-labelledby="tab-results-0" tabindex="0"><p>CASRA achieves the highest overall score among direct answering, CoT prompting, and CASRA on all four evaluated backbones. Improvements vary across individual tasks.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Data table"><table><thead><tr><th scope="col">Backbone</th><th scope="col">Baseline</th><th scope="col">Baseline+CoT</th><th scope="col">CASRA</th></tr></thead><tbody><tr><th scope="row">Gemma4-31B</th><td>73.05</td><td>75.42</td><td><strong>78.95</strong></td></tr><tr><th scope="row">Muse Glimmer-30B</th><td>65.17</td><td>63.58</td><td><strong>67.67</strong></td></tr><tr><th scope="row">Qwen3.6-27B</th><td>65.55</td><td>70.09</td><td><strong>72.32</strong></td></tr><tr><th scope="row">Qwen3-VL-32B</th><td>64.70</td><td>66.76</td><td><strong>71.47</strong></td></tr></tbody></table></div>
+<p><em>Overall Avg (%) from the main paper, Table 3. Baseline uses direct answering; Baseline+CoT uses single-generation CoT prompting. Avg is the sample-weighted score across six tasks, excluding the separately reported REC and RES mIoU.</em></p></div><div role="tabpanel" id="panel-results-1" aria-labelledby="tab-results-1" tabindex="0" hidden><p>External evaluation on SportR also shows higher overall scores with CASRA across the same four backbones.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Data table"><table><thead><tr><th scope="col">Backbone</th><th scope="col">Baseline</th><th scope="col">CASRA</th></tr></thead><tbody><tr><th scope="row">Gemma4-31B</th><td>31.06</td><td><strong>38.38</strong></td></tr><tr><th scope="row">Muse Glimmer-30B</th><td>32.43</td><td><strong>35.77</strong></td></tr><tr><th scope="row">Qwen3.6-27B</th><td>35.11</td><td><strong>39.60</strong></td></tr><tr><th scope="row">Qwen3-VL-32B</th><td>34.78</td><td><strong>37.39</strong></td></tr></tbody></table></div>
+<p><em>SportR overall Avg (%) from the main paper, Table 5. Scores follow the SportR evaluation protocol.</em></p></div></div><details>
+<summary><strong>Qualitative example: basketball scoring</strong></summary>
+<figure><button type="button" class="figure-zoom" aria-label="Enlarge: Basketball example comparing an incorrect CoT answer with CASRA reasoning that identifies a three-point shot"><img src="assets/basketball_case.png" alt="Basketball example comparing an incorrect CoT answer with CASRA reasoning that identifies a three-point shot" loading="lazy" decoding="async"></button><figcaption>Click image to enlarge.</figcaption></figure>
+<p>CASRA connects the shooter&#x27;s position relative to the three-point line with the relevant scoring rule to identify a three-point shot.</p>
+</details></div></section>
+  <section id="run" class="section container"><h2>Run CASRA</h2><p>The commands below use the current <strong>Gemma4-31B</strong> implementation on Linux with an NVIDIA GPU and a compatible CUDA runtime. They require the code, dataset, and local model checkpoints; these are not included in this overview package.</p><div class="tab-group" data-tabs><div role="tablist" aria-label="Commands"><button type="button" role="tab" id="tab-commands-0" aria-controls="panel-commands-0" aria-selected="true" tabindex="0">Environment</button><button type="button" role="tab" id="tab-commands-1" aria-controls="panel-commands-1" aria-selected="false" tabindex="-1">VQA / REC / Counting</button><button type="button" role="tab" id="tab-commands-2" aria-controls="panel-commands-2" aria-selected="false" tabindex="-1">RES</button><button type="button" role="tab" id="tab-commands-3" aria-controls="panel-commands-3" aria-selected="false" tabindex="-1">Global Captioning</button><button type="button" role="tab" id="tab-commands-4" aria-controls="panel-commands-4" aria-selected="false" tabindex="-1">Region Captioning</button><button type="button" role="tab" id="tab-commands-5" aria-controls="panel-commands-5" aria-selected="false" tabindex="-1">Outputs</button></div><div role="tabpanel" id="panel-commands-0" aria-labelledby="tab-commands-0" tabindex="0"><p>Set the project and model paths to your local locations. The project layout is <code>code/CASRA/</code> and <code>dataset/</code>, with <code>dataset/annotation.json</code> and task image folders such as <code>dataset/vqa/image/</code>.</p>
+<div class="code-block"><div class="code-toolbar"><span>Bash</span><button type="button" class="copy-code" aria-label="Copy command">Copy</button></div><pre><code>export SPORTSMM_ROOT=/path/to/SportsMM
+export DATASET_ROOT=&quot;$SPORTSMM_ROOT/dataset&quot;
+export MODEL_PATH=/models/gemma-4-31B-it-FP8-dynamic
+export GEMMA_ASSISTANT_MODEL=/models/gemma-4-31B-it-assistant
+export EMBEDDING_MODEL_PATH=/models/all-MiniLM-L6-v2
+export RUN_ROOT=&quot;$SPORTSMM_ROOT/runs/main_experiment&quot;
+
+cd &quot;$SPORTSMM_ROOT/code/CASRA&quot;
+python -m pip install -r requirements.txt</code></pre></div>
+<p>The recorded environment uses Python 3.12.14. Install PyTorch and torchvision compatible with your CUDA runtime. RES inference additionally requires the SAM 2.1 checkpoint and the SAM 2 dependency listed in <code>requirements.txt</code>.</p></div><div role="tabpanel" id="panel-commands-1" aria-labelledby="tab-commands-1" tabindex="0" hidden><p>Set <code>TASK</code> to <code>vqa</code>, <code>rec</code>, or <code>count</code> and run:</p>
+<div class="code-block"><div class="code-toolbar"><span>Bash</span><button type="button" class="copy-code" aria-label="Copy command">Copy</button></div><pre><code>TASK=vqa
+
+python main.py \
+  --task_type &quot;$TASK&quot; \
+  --image-dir &quot;$DATASET_ROOT/$TASK/image&quot; \
+  --annotations-json &quot;$DATASET_ROOT/annotation.json&quot; \
+  --model &quot;$MODEL_PATH&quot; \
+  --embedding-model-path &quot;$EMBEDDING_MODEL_PATH&quot; \
+  --knowledge-json kb/sports_unified_kb.json \
+  --batch-size 16 \
+  --output-dir &quot;$RUN_ROOT/$TASK&quot;</code></pre></div>
+<p>Add <code>--include-baseline</code> to also run direct answering on the same inputs. Omit <code>--sport</code> for automatic sport recognition, or supply an explicit sport such as <code>--sport Basketball</code>.</p>
+<p>The example uses the full annotation file. For the paper&#x27;s three sampled evaluations, replace <code>--annotations-json</code> and <code>--image-dir</code> with each fixed subset&#x27;s inputs and image directory, and use a separate output directory for each run. Input records must contain <code>image_name</code> and <code>text</code>. Use the same evaluation subsets for all methods.</p></div><div role="tabpanel" id="panel-commands-2" aria-labelledby="tab-commands-2" tabindex="0" hidden><p>Run CASRA bounding-box inference and SAM mask generation with a single command:</p>
+<div class="code-block"><div class="code-toolbar"><span>Bash</span><button type="button" class="copy-code" aria-label="Copy command">Copy</button></div><pre><code>python main.py \
+  --task_type res \
+  --image-dir &quot;$DATASET_ROOT/res/image&quot; \
+  --annotations-json &quot;$DATASET_ROOT/annotation.json&quot; \
+  --model &quot;$MODEL_PATH&quot; \
+  --embedding-model-path &quot;$EMBEDDING_MODEL_PATH&quot; \
+  --knowledge-json kb/sports_unified_kb.json \
+  --batch-size 16 \
+  --sam-checkpoint /models/sam2.1_hiera_large.pt \
+  --sam-variant large \
+  --output-dir &quot;$RUN_ROOT/res&quot;</code></pre></div>
+<p>RES evaluation uses predicted-mask IoU. The current inference implementation above uses SAM 2.1.</p></div><div role="tabpanel" id="panel-commands-3" aria-labelledby="tab-commands-3" tabindex="0" hidden><p>Run the global caption instruction recorded in the experiment:</p>
+<div class="code-block"><div class="code-toolbar"><span>Bash</span><button type="button" class="copy-code" aria-label="Copy command">Copy</button></div><pre><code>python main.py \
+  --task_type vqa \
+  --image-dir &quot;$DATASET_ROOT/global_caption/image&quot; \
+  --question &quot;Describe the main visible subjects and the primary action or event in this single sports image in one or two concise English sentences. Include only details supported by the image.&quot; \
+  --model &quot;$MODEL_PATH&quot; \
+  --embedding-model-path &quot;$EMBEDDING_MODEL_PATH&quot; \
+  --knowledge-json kb/sports_unified_kb.json \
+  --batch-size 16 \
+  --output-dir &quot;$RUN_ROOT/global_caption&quot;</code></pre></div></div><div role="tabpanel" id="panel-commands-4" aria-labelledby="tab-commands-4" tabindex="0" hidden><p>Set <code>REGION_IMAGE_DIR</code> to the prepared region-composite directory.</p>
+<div class="code-block"><div class="code-toolbar"><span>Bash</span><button type="button" class="copy-code" aria-label="Copy command">Copy</button></div><pre><code>export REGION_IMAGE_DIR=/path/to/prepared/region_composites
+
+python main.py \
+  --task_type vqa \
+  --image-dir &quot;$REGION_IMAGE_DIR&quot; \
+  --question &quot;The left panel shows the full sports image with the target region outlined in red. The right panel enlarges that same region. Describe the visible people, objects, text, actions, or interactions in the target region in one or two detailed English sentences. Use the full scene only to clarify the region, and do not infer unseen events.&quot; \
+  --model &quot;$MODEL_PATH&quot; \
+  --embedding-model-path &quot;$EMBEDDING_MODEL_PATH&quot; \
+  --knowledge-json kb/sports_unified_kb.json \
+  --batch-size 16 \
+  --output-dir &quot;$RUN_ROOT/region_caption&quot;</code></pre></div>
+<p>For both caption tasks, use the fixed subset&#x27;s image directory for each sampled evaluation. The shared <code>--question</code> supplies the caption instruction to every image; no caption reference text is passed to the model. Add <code>--include-baseline</code> to also obtain direct-answering captions on the same inputs.</p></div><div role="tabpanel" id="panel-commands-5" aria-labelledby="tab-commands-5" tabindex="0" hidden><p>Inference writes result JSON files and reasoning traces to <code>--output-dir</code>. These commands cover CASRA inference and its optional direct-answering baseline.</p></div></div></section>
+  <section id="availability" class="section narrow availability"><h2>Availability</h2><p>The SportsMM dataset is publicly available on <a href="https://huggingface.co/datasets/seavislab/SportsMM">Hugging Face</a>. Code will be released soon. Paper links and citation information will be added when a public version is available.</p></section>
+</main>
+<footer><div class="container"><strong>SportsMM &amp; CASRA</strong><span>A benchmark and an adaptive reasoning framework for sports multimodal understanding.</span><a href="#top">Back to top</a></div></footer>
+<dialog id="figure-dialog" aria-labelledby="dialog-caption"><div class="dialog-bar"><p id="dialog-caption"></p><button type="button" id="close-figure" aria-label="Close image">Close</button></div><img id="dialog-image" alt=""></dialog>
+<p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>
