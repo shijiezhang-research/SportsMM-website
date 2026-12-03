@@ -56,3 +56,36 @@ document.querySelectorAll('.figure-zoom').forEach(button => {
 });
 document.getElementById('close-figure').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {if (event.target === dialog) dialog.close();});
+
+/* Keep published pages current without reusing a cached HTML URL. */
+(() => {
+  let checking = false;
+  let navigating = false;
+  async function checkPublishedVersion() {
+    if (checking || navigating || document.visibilityState === 'hidden') return;
+    checking = true;
+    try {
+      const endpoint = new URL('version.json', document.baseURI);
+      endpoint.searchParams.set('_check', String(Date.now()));
+      const response = await fetch(endpoint.href, {cache: 'no-store'});
+      if (!response.ok) return;
+      const release = await response.json();
+      const current = document.querySelector('meta[name="app-version"]')?.content;
+      if (typeof release.version !== 'string' || !release.version || release.version === current) return;
+      const target = new URL(window.location.href);
+      target.searchParams.set('v', release.version);
+      if (target.href === window.location.href) return;
+      navigating = true;
+      window.location.replace(target.href);
+    } catch {
+      // Keep the current page usable when offline or during a deployment.
+    } finally {
+      checking = false;
+    }
+  }
+  checkPublishedVersion();
+  window.addEventListener('pageshow', checkPublishedVersion);
+  window.addEventListener('focus', checkPublishedVersion);
+  document.addEventListener('visibilitychange', checkPublishedVersion);
+  window.setInterval(checkPublishedVersion, 60000);
+})();
