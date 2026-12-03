@@ -62,7 +62,33 @@ The controller adapts module selection to each query rather than following a fix
 
 ## Main Results
 
-### SportsMM
+### Baseline Performance
+
+Baseline performance on SportsMM from the main paper, Table 2. All models use direct answering. Best results across all models are in bold. Avg is the sample-weighted score across six tasks, excluding REC and RES mIoU.
+
+**Closed-source Models**
+
+| Model | VQA Acc. | REC Acc.@0.5 | REC mIoU | RES mIoU | RES P@0.5 | Counting Acc. | Global Cap. | Region Cap. | Avg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Claude Sonnet 4.6 | **76.86** | 52.56 | 46.18 | 56.51 | 62.67 | 60.96 | 71.00 | **75.50** | 65.64 |
+| GPT-5.6-luna | 74.46 | 58.18 | 49.95 | 58.95 | 64.33 | 47.88 | 73.67 | 71.67 | 64.20 |
+| GPT-5.4-mini | 70.62 | 31.21 | 31.87 | 40.13 | 44.33 | 46.04 | 75.33 | 64.17 | 53.30 |
+
+**Open-source Models**
+
+| Model | VQA Acc. | REC Acc.@0.5 | REC mIoU | RES mIoU | RES P@0.5 | Counting Acc. | Global Cap. | Region Cap. | Avg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| InternVL3-38B | 70.62 | 38.45 | 35.56 | 32.31 | 30.67 | 53.22 | **76.00** | 71.33 | 55.88 |
+| LLaVA-NeXT-34B | 49.52 | 33.58 | 32.06 | 37.60 | 40.00 | 42.54 | 48.33 | 42.17 | 42.38 |
+| Qwen2.5-VL-7B-Instruct | 63.43 | 55.31 | 48.54 | 53.47 | 57.67 | 44.75 | 70.83 | 64.50 | 58.28 |
+| InternVL3-8B | 61.03 | 30.59 | 31.07 | 31.79 | 34.00 | 44.20 | 71.33 | 68.33 | 49.22 |
+| Muse Glimmer-30B | 73.62 | 54.81 | 46.63 | 54.18 | 58.33 | **64.83** | 73.33 | 68.67 | 65.17 |
+| Gemma4-31B | 76.26 | **72.53** | **61.90** | **74.30** | **82.00** | 64.09 | 73.83 | 72.00 | **73.05** |
+| Qwen3.6-27B | 73.74 | 57.43 | 51.12 | 58.98 | 64.67 | 57.27 | 72.50 | 73.33 | 65.55 |
+| Qwen3-VL-32B | 70.98 | 61.05 | 55.95 | 61.91 | 67.67 | 51.57 | 72.00 | 70.50 | 64.70 |
+
+
+### CASRA Comparison on SportsMM
 
 CASRA achieves the highest overall score among direct answering, CoT prompting, and CASRA on all four evaluated backbones. Improvements vary across individual tasks.
 
