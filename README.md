@@ -117,7 +117,7 @@ cd "$SPORTSMM_ROOT/code/CASRA"
 python -m pip install -r requirements.txt
 ```
 
-The recorded environment uses Python 3.12.14. Install PyTorch and torchvision compatible with your CUDA runtime. RES inference additionally requires the SAM 2.1 checkpoint and the SAM 2 dependency listed in `requirements.txt`.
+The recorded environment uses Python 3.12.14. Install PyTorch and torchvision compatible with your CUDA runtime. RES inference additionally requires the SAM 2.1 checkpoint.
 
 ### VQA, REC, and Counting
 
