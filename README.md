@@ -12,7 +12,7 @@ SportsMM evaluates multimodal large language models (MLLMs) on sports image unde
 
 Sports understanding requires more than recognizing players and objects: models must connect visual evidence with **spatial relations, sports rules, and visible match states**. SportsMM brings these three understanding dimensions into a unified evaluation across complementary tasks and sports.
 
-- **SportsMM** evaluates question answering, visual grounding, segmentation, counting, and captioning within one image-text benchmark.
+- **SportsMM** evaluates visual question answering, Referring Expression Comprehension, Referring expression segmentation, counting, and captioning within one image-text benchmark.
 - **CASRA** uses a dynamic controller and a frozen MLLM backbone to select and execute reasoning modules without additional training.
 - **Experiments** compare open- and closed-source MLLMs, evaluate CASRA across four backbones, and examine its components and generalization to SportR.
 
